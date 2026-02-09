@@ -9,14 +9,15 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@react-three/drei": "^9.99.0",
+    "@react-three/fiber": "^8.15.0",
+    "framer-motion": "^11.0.0",
+    "lucide-react": "^0.400.0",
     "next": "^14.2.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "framer-motion": "^11.0.0",
-    "lucide-react": "^0.400.0",
-    "three": "^0.162.0",
-    "@react-three/fiber": "^8.15.0",
-    "@react-three/drei": "^9.99.0"
+    "simplex-noise": "^4.0.3",
+    "three": "^0.162.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",

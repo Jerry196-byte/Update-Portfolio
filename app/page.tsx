@@ -14,11 +14,7 @@ import {
 } from "@/components";
 
 // Dynamically import all effect components with SSR disabled
-const Scene3D = dynamic(() => import("@/components/three/Scene3D"), {
-  ssr: false,
-});
-
-const ParticleCanvas = dynamic(() => import("@/components/effects/ParticleCanvas"), {
+const SpaceGlobe = dynamic(() => import("@/components/three/SpaceGlobe"), {
   ssr: false,
 });
 
@@ -46,8 +42,7 @@ export default function Home() {
       {/* Visual Effects Layer - Only render on client */}
       {mounted && (
         <>
-          <Scene3D />
-          <ParticleCanvas />
+          <SpaceGlobe />
           <FloatingCode />
           <CursorGlow />
           <ScrollProgress />
