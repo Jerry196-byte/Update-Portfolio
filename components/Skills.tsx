@@ -96,7 +96,7 @@ function SkillBar({ name, level, delay, color }: { name: string; level: number; 
   return (
     <div ref={ref} className="space-y-2">
       <div className="flex justify-between text-sm">
-        <span className="text-gray-200">{name}</span>
+        <span className="text-gray-200 font-display">{name}</span>
         <motion.span
           className="text-gray-500"
           initial={{ opacity: 0 }}
@@ -161,7 +161,7 @@ function SkillCard({ category, index }: { category: typeof skillCategories[0]; i
             <h3 className="text-lg font-semibold text-white">
               {category.title}
             </h3>
-            <p className="text-xs text-gray-500">{category.skills.length} skills</p>
+            <p className="text-xs text-gray-500 font-display">{category.skills.length} skills</p>
           </div>
         </div>
 
@@ -223,8 +223,8 @@ export default function Skills() {
             transition={{ delay: 0.2 }}
           >
             <Sparkles className="text-primary-400" size={20} />
-            <span className="text-primary-400 font-mono text-sm tracking-wider">
-              SKILLS & EXPERTISE
+            <span className="text-primary-400 font-display text-sm tracking-wider uppercase">
+              Skills & Expertise
             </span>
             <Sparkles className="text-primary-400" size={20} />
           </motion.div>
@@ -253,35 +253,37 @@ export default function Skills() {
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
         >
-          <div className="relative p-8 rounded-2xl bg-dark-100/80 backdrop-blur-xl border border-white/10 overflow-hidden">
-            {/* Subtle accent line at top */}
-            <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-primary-500/50 to-transparent" />
+          <div className="relative rounded-2xl">
+            {/* Animated neon gradient border */}
+            <div className="flip-card-border" />
 
-            <div className="relative flex flex-col md:flex-row items-center justify-between gap-6">
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  Additional Expertise
-                </h3>
-                <p className="text-gray-300">
-                  Tools and methodologies I use daily for efficient development
-                </p>
-              </div>
-              <div className="flex flex-wrap justify-center gap-3">
-                {["Git", "Figma", "Agile", "CI/CD", "Testing", "SEO"].map(
-                  (skill, index) => (
-                    <motion.span
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: index * 0.1 }}
-                      whileHover={{ scale: 1.1, y: -3 }}
-                      className="px-4 py-2 bg-dark-200 border border-primary-500/30 rounded-lg text-primary-300 text-sm font-semibold cursor-default hover:border-primary-400/50 transition-colors"
-                    >
-                      {skill}
-                    </motion.span>
-                  )
-                )}
+            <div className="relative p-8 rounded-2xl bg-[rgba(15,23,42,0.92)] backdrop-blur-xl">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                  <h3 className="text-xl font-bold text-white mb-2">
+                    Additional Expertise
+                  </h3>
+                  <p className="text-gray-300">
+                    Tools and methodologies I use daily for efficient development
+                  </p>
+                </div>
+                <div className="flex flex-wrap justify-center gap-3">
+                  {["Git", "Figma", "Agile", "CI/CD", "Testing", "SEO"].map(
+                    (skill, index) => (
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.1 }}
+                        whileHover={{ scale: 1.1, y: -3 }}
+                        className="px-4 py-2 bg-dark-200 border border-primary-500/30 rounded-lg text-primary-300 text-sm font-semibold font-display cursor-default hover:border-primary-400/50 transition-colors"
+                      >
+                        {skill}
+                      </motion.span>
+                    )
+                  )}
+                </div>
               </div>
             </div>
           </div>

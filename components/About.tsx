@@ -214,8 +214,8 @@ export default function About() {
             transition={{ delay: 0.2 }}
           >
             <Sparkles className="text-primary-400" size={20} />
-            <span className="text-primary-400 font-mono text-sm tracking-wider">
-              ABOUT ME
+            <span className="text-primary-400 font-display text-sm tracking-wider uppercase">
+              About Me
             </span>
             <Sparkles className="text-primary-400" size={20} />
           </motion.div>
@@ -342,7 +342,7 @@ export default function About() {
                     >
                       {stat.value}
                     </motion.p>
-                    <p className="text-gray-500 text-sm">{stat.label}</p>
+                    <p className="text-gray-500 text-sm font-display">{stat.label}</p>
                   </motion.div>
                 ))}
               </div>
@@ -375,7 +375,7 @@ export default function About() {
                 whileHover={{ scale: 1.05 }}
                 className="space-y-1"
               >
-                <p className="text-primary-400 font-medium">{item.label}</p>
+                <p className="text-primary-400 font-medium font-display">{item.label}</p>
                 <p className="text-gray-400 text-sm">{item.value}</p>
               </motion.div>
             ))}

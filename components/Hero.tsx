@@ -7,6 +7,11 @@ import dynamic from "next/dynamic";
 import GlowingOrb from "./effects/GlowingOrb";
 import { AnimatedLetters } from "./effects/AnimatedText";
 
+const NeonText = dynamic(() => import("./effects/NeonText"), {
+  ssr: false,
+  loading: () => <span className="gradient-text">Pavel Tribusnoi</span>,
+});
+
 // Dynamically import TypeWriter to avoid hydration issues
 const TypeWriter = dynamic(() => import("./effects/TypeWriter"), {
   ssr: false,
@@ -132,7 +137,7 @@ export default function Hero() {
               >
                 <Sparkles size={16} className="text-primary-400" />
               </motion.div>
-              <span className="text-gray-200">Available for new opportunities</span>
+              <span className="text-gray-200 font-display">Available for new opportunities</span>
               <motion.div
                 className="w-2 h-2 rounded-full bg-green-400"
                 animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
@@ -154,14 +159,10 @@ export default function Hero() {
           {/* Main Name with Letter Animation */}
           <motion.h1
             variants={itemVariants}
-            className="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-4 drop-shadow-lg"
+            className="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-4"
           >
             {mounted ? (
-              <AnimatedLetters
-                text="Pavel Tribusnoi"
-                className="gradient-text"
-                delay={0.8}
-              />
+              <NeonText text="Pavel Tribusnoi" />
             ) : (
               <span className="gradient-text">Pavel Tribusnoi</span>
             )}
@@ -177,7 +178,7 @@ export default function Hero() {
 
           {/* Dynamic Role with TypeWriter */}
           <motion.div variants={itemVariants} className="mb-6">
-            <span className="text-2xl md:text-3xl lg:text-4xl text-white font-light">
+            <span className="text-2xl md:text-3xl lg:text-4xl text-white font-light font-display">
               Senior{" "}
               <span className="text-cyan-300 font-semibold">
                 {mounted ? (
@@ -200,7 +201,7 @@ export default function Hero() {
             >
               <MapPin size={18} className="text-primary-400" />
             </motion.div>
-            <span>Ukraine • Open to Remote</span>
+            <span className="font-display">Ukraine • Open to Remote</span>
           </motion.div>
 
           {/* Description */}
@@ -238,8 +239,7 @@ export default function Hero() {
               {/* Bottom glow on hover */}
               <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-cyan-500/0 group-hover:bg-cyan-500/40 blur-xl transition-all duration-500" />
               {/* Label */}
-              <span className="relative z-10 flex items-center gap-2.5 text-white font-semibold text-[15px] tracking-wide">
-                {/* <Code2 size={18} strokeWidth={2.5} /> */}
+              <span className="relative z-10 flex items-center gap-2.5 text-white font-semibold font-display text-[15px] tracking-wide">
                 View My Work
               </span>
             </motion.a>
@@ -260,8 +260,7 @@ export default function Hero() {
               {/* Bottom glow on hover */}
               <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-4 bg-primary-500/0 group-hover:bg-primary-500/30 blur-xl transition-all duration-500" />
               {/* Label */}
-              <span className="relative z-10 flex items-center gap-2.5 text-gray-200 group-hover:text-white font-semibold text-[15px] tracking-wide transition-colors duration-300">
-                {/* <Terminal size={18} strokeWidth={2.5} /> */}
+              <span className="relative z-10 flex items-center gap-2.5 text-gray-200 group-hover:text-white font-semibold font-display text-[15px] tracking-wide transition-colors duration-300">
                 Let&apos;s Connect
               </span>
             </motion.a>
@@ -272,8 +271,8 @@ export default function Hero() {
             {/* <p className="text-xs text-gray-500 mb-6 tracking-widest uppercase">
               Tech Stack
             </p> */}
-            <p className="text-primary-400 font-mono mb-6 text-sm tracking-wider">
-              TECH STACK
+            <p className="text-primary-400 font-display mb-6 text-sm tracking-wider uppercase">
+              Tech Stack
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               {techStack.map((tech, index) => (
@@ -289,7 +288,7 @@ export default function Hero() {
                     <span className="text-gray-400 group-hover:text-primary-300 transition-colors">
                       {techIcons[tech]}
                     </span>
-                    <span className="text-sm text-gray-200 group-hover:text-primary-300 transition-colors font-medium">
+                    <span className="text-sm text-gray-200 group-hover:text-primary-300 transition-colors font-medium font-display">
                       {tech}
                     </span>
                   </div>
@@ -313,7 +312,7 @@ export default function Hero() {
           animate={mounted ? { y: [0, 10, 0] } : {}}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <span className="text-xs uppercase tracking-widest">Scroll</span>
+          <span className="text-xs uppercase tracking-widest font-display">Scroll</span>
           <ArrowDown size={20} />
         </motion.a>
       </motion.div>

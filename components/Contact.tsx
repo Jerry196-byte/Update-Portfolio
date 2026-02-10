@@ -111,8 +111,8 @@ export default function Contact() {
             transition={{ delay: 0.2 }}
           >
             <Sparkles className="text-primary-400" size={20} />
-            <span className="text-primary-400 font-mono text-sm tracking-wider">
-              GET IN TOUCH
+            <span className="text-primary-400 font-display text-sm tracking-wider uppercase">
+              Get In Touch
             </span>
             <Sparkles className="text-primary-400" size={20} />
           </motion.div>
@@ -126,9 +126,9 @@ export default function Contact() {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-stretch">
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 flex flex-col">
             {/* Contact Cards */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
@@ -218,7 +218,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="glass-card p-8 border-primary-500/20 relative overflow-hidden"
+              className="glass-card p-8 border-primary-500/20 relative overflow-hidden flex-1"
             >
               <div className="flex items-center gap-3 mb-4">
                 <motion.div
@@ -226,7 +226,7 @@ export default function Contact() {
                   animate={{ scale: [1, 1.2, 1], opacity: [1, 0.7, 1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 />
-                <span className="text-green-400 font-medium">
+                <span className="text-green-400 font-medium font-display">
                   Available for hire
                 </span>
               </div>
@@ -246,152 +246,151 @@ export default function Contact() {
             </motion.div>
           </div>
 
-          {/* Contact Form */}
+          {/* Contact Form — Cyberpunk Glow Card */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="glass-card p-8 relative overflow-hidden"
+            className="cyber-card h-full"
           >
-            <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
-              <MessageSquare size={24} className="text-primary-400" />
-              Send a Message
-            </h3>
+            <div className="cyber-card-content p-8 h-full flex flex-col">
+              <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2 relative z-10">
+                <MessageSquare size={24} className="text-primary-400" />
+                Send a Message
+              </h3>
 
-            {isSubmitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="flex flex-col items-center justify-center py-12 text-center"
-              >
+              {isSubmitted ? (
                 <motion.div
-                  className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-4"
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: "spring", stiffness: 200 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center py-12 text-center relative z-10"
                 >
-                  <CheckCircle size={40} className="text-green-400" />
-                </motion.div>
-                <h4 className="text-xl font-semibold text-white mb-2">
-                  Message Sent!
-                </h4>
-                <p className="text-gray-400">
-                  Thank you for reaching out. I&apos;ll get back to you soon!
-                </p>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {[
-                  { name: "name", label: "Your Name", type: "text", placeholder: "John Doe" },
-                  { name: "email", label: "Email Address", type: "email", placeholder: "john@example.com" },
-                ].map((field, index) => (
                   <motion.div
-                    key={field.name}
+                    className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-4"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 200 }}
+                  >
+                    <CheckCircle size={40} className="text-green-400" />
+                  </motion.div>
+                  <h4 className="text-xl font-semibold text-white mb-2">
+                    Message Sent!
+                  </h4>
+                  <p className="text-gray-400">
+                    Thank you for reaching out. I&apos;ll get back to you soon!
+                  </p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6 relative z-10 flex-1 flex flex-col">
+                  {[
+                    { name: "name", label: "Your Name", type: "text", placeholder: "John Doe" },
+                    { name: "email", label: "Email Address", type: "email", placeholder: "john@example.com" },
+                  ].map((field, index) => (
+                    <motion.div
+                      key={field.name}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.1 }}
+                    >
+                      <label
+                        htmlFor={field.name}
+                        className="block text-sm font-medium font-display text-gray-400 mb-2"
+                      >
+                        {field.label}
+                      </label>
+                      <div className="relative">
+                        <input
+                          type={field.type}
+                          id={field.name}
+                          name={field.name}
+                          value={formState[field.name as keyof typeof formState]}
+                          onChange={handleChange}
+                          onFocus={() => setFocusedField(field.name)}
+                          onBlur={() => setFocusedField(null)}
+                          required
+                          className="w-full px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all"
+                          placeholder={field.placeholder}
+                        />
+                        <motion.div
+                          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary-500 to-cyan-500"
+                          initial={{ width: 0 }}
+                          animate={{ width: focusedField === field.name ? "100%" : 0 }}
+                          transition={{ duration: 0.3 }}
+                        />
+                      </div>
+                    </motion.div>
+                  ))}
+
+                  <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: 0.2 }}
+                    className="flex-1 flex flex-col"
                   >
                     <label
-                      htmlFor={field.name}
-                      className="block text-sm font-medium text-gray-400 mb-2"
+                      htmlFor="message"
+                      className="block text-sm font-medium font-display text-gray-400 mb-2"
                     >
-                      {field.label}
+                      Message
                     </label>
-                    <div className="relative">
-                      <input
-                        type={field.type}
-                        id={field.name}
-                        name={field.name}
-                        value={formState[field.name as keyof typeof formState]}
+                    <div className="relative flex-1 flex flex-col">
+                      <textarea
+                        id="message"
+                        name="message"
+                        value={formState.message}
                         onChange={handleChange}
-                        onFocus={() => setFocusedField(field.name)}
+                        onFocus={() => setFocusedField("message")}
                         onBlur={() => setFocusedField(null)}
                         required
-                        className="w-full px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all"
-                        placeholder={field.placeholder}
+                        rows={5}
+                      className="w-full flex-1 min-h-[120px] px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none"
+                      placeholder="Tell me about your project..."
                       />
                       <motion.div
-                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary-500 to-cyan-500"
+                        className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-b-xl"
                         initial={{ width: 0 }}
-                        animate={{ width: focusedField === field.name ? "100%" : 0 }}
+                        animate={{ width: focusedField === "message" ? "100%" : 0 }}
                         transition={{ duration: 0.3 }}
                       />
                     </div>
                   </motion.div>
-                ))}
 
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 }}
-                >
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-gray-400 mb-2"
+                  <motion.button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full relative overflow-hidden px-8 py-4 bg-gradient-to-r from-primary-500 to-cyan-500 text-white font-semibold font-display rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                   >
-                    Message
-                  </label>
-                  <div className="relative">
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formState.message}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField("message")}
-                      onBlur={() => setFocusedField(null)}
-                      required
-                      rows={5}
-                      className="w-full px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none"
-                      placeholder="Tell me about your project..."
-                    />
                     <motion.div
-                      className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-b-xl"
-                      initial={{ width: 0 }}
-                      animate={{ width: focusedField === "message" ? "100%" : 0 }}
+                      className="absolute inset-0 bg-gradient-to-r from-primary-600 to-cyan-600"
+                      initial={{ x: "-100%" }}
+                      whileHover={{ x: 0 }}
                       transition={{ duration: 0.3 }}
                     />
-                  </div>
-                </motion.div>
-
-                <motion.button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full relative overflow-hidden px-8 py-4 bg-gradient-to-r from-primary-500 to-cyan-500 text-white font-semibold rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-primary-600 to-cyan-600"
-                    initial={{ x: "-100%" }}
-                    whileHover={{ x: 0 }}
-                    transition={{ duration: 0.3 }}
-                  />
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    {isSubmitting ? (
-                      <>
-                        <motion.div
-                          className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
-                          animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                        />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send size={18} />
-                        Send Message
-                      </>
-                    )}
-                  </span>
-                </motion.button>
-              </form>
-            )}
-
-            {/* Background decoration */}
-            <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary-500/10 rounded-full blur-3xl" />
-            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl" />
+                    <span className="relative z-10 flex items-center justify-center gap-2">
+                      {isSubmitting ? (
+                        <>
+                          <motion.div
+                            className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full"
+                            animate={{ rotate: 360 }}
+                            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                          />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          <Send size={18} />
+                          Send Message
+                        </>
+                      )}
+                    </span>
+                  </motion.button>
+                </form>
+              )}
+            </div>
           </motion.div>
         </div>
       </div>

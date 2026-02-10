@@ -38,7 +38,7 @@ export default function Footer() {
           >
             <motion.a
               href="#home"
-              className="text-2xl font-bold gradient-text inline-block mb-3"
+              className="text-2xl font-bold font-display gradient-text inline-block mb-3"
               whileHover={{ scale: 1.05 }}
             >
               PT<span className="text-primary-400">.</span>
@@ -60,7 +60,7 @@ export default function Footer() {
               <motion.a
                 key={link.name}
                 href={link.href}
-                className="text-gray-500 hover:text-primary-400 text-sm transition-colors relative group"
+                className="text-gray-500 hover:text-primary-400 text-sm font-display transition-colors relative group"
                 whileHover={{ y: -2 }}
               >
                 {link.name}
@@ -135,9 +135,9 @@ export default function Footer() {
               <Heart size={14} className="text-red-500" fill="currentColor" />
             </motion.span>{" "}
             using
-            <span className="text-primary-400 font-medium">Next.js</span>,
-            <span className="text-cyan-400 font-medium">Three.js</span> &
-            <span className="text-primary-400 font-medium">Tailwind CSS</span>
+            <span className="text-primary-400 font-medium font-display">Next.js</span>,
+            <span className="text-cyan-400 font-medium font-display">Three.js</span> &
+            <span className="text-primary-400 font-medium font-display">Tailwind CSS</span>
           </motion.p>
         </motion.div>
       </div>

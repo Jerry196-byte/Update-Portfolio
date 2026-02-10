@@ -60,7 +60,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="gradient-text">PT</span>
+            <span className="gradient-text font-display">PT</span>
             <motion.span
               className="text-primary-400"
               animate={{ opacity: [1, 0.5, 1] }}
@@ -82,7 +82,7 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors ${
+                className={`relative px-4 py-2 text-sm font-medium font-display transition-colors ${
                   activeSection === link.href.substring(1)
                     ? "text-white"
                     : "text-gray-400 hover:text-white"
@@ -124,7 +124,7 @@ export default function Navbar() {
             </motion.a>
             <motion.a
               href="#contact"
-              className="ml-2 relative overflow-hidden px-6 py-2.5 bg-gradient-to-r from-primary-500 to-cyan-500 text-white text-sm font-medium rounded-lg"
+              className="ml-2 relative overflow-hidden px-6 py-2.5 bg-gradient-to-r from-primary-500 to-cyan-500 text-white text-sm font-medium font-display rounded-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -195,7 +195,7 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ delay: index * 0.05 }}
-                    className={`px-4 py-3 rounded-lg transition-colors ${
+                    className={`px-4 py-3 rounded-lg font-display transition-colors ${
                       activeSection === link.href.substring(1)
                         ? "bg-primary-500/10 text-primary-400"
                         : "text-gray-400 hover:text-white hover:bg-white/5"
