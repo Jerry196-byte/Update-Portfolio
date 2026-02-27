@@ -1,4 +1,4 @@
-# Pavel Tribusnoi - Portfolio Website
+# Benjamin Tay - Portfolio Website
 
 A modern, responsive portfolio website built with Next.js 14, React, TypeScript, and Tailwind CSS.
 

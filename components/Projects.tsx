@@ -209,14 +209,14 @@ function ProjectCard({ project, index }: { project: (typeof projects)[0]; index:
 
           {/* Hover Overlay with View Button */}
           <motion.div className="absolute inset-0 bg-dark-300/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <motion.button
+            {/* <motion.button
               className={`px-6 py-3 bg-gradient-to-r ${project.gradient} rounded-xl text-white font-medium font-display flex items-center gap-2 shadow-lg`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
               View Project
               <ArrowUpRight size={18} />
-            </motion.button>
+            </motion.button> */}
           </motion.div>
         </div>
 
@@ -353,7 +353,7 @@ export default function Projects() {
           transition={{ delay: 0.5 }}
         >
           <motion.a
-            href="https://github.com/tribusnojpavel-rgb"
+            href="https://github.com/Benjamin-Tay83"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-8 py-4 bg-dark-100/50 border border-white/10 rounded-xl text-gray-400 hover:text-white hover:border-primary-500/50 transition-all duration-300 group relative overflow-hidden"

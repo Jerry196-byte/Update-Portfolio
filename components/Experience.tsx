@@ -46,8 +46,8 @@ const experiences = [
 const education = {
   degree: "Associate's Degree",
   field: "Computer Engineering",
-  institution: "Polytechnic College of Kherson",
-  location: "Ukraine",
+  institution: "Saigon Tech University of Computing",
+  location: "Vietnam",
   period: "Jun 2013 – May 2017",
 };
 

@@ -18,21 +18,21 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "tribusnojpavel@gmail.com",
-    href: "mailto:tribusnojpavel@gmail.com",
+    value: "givemechance110@gmail.com",
+    href: "mailto:givemechance110@gmail.com",
     color: "from-blue-500 to-cyan-500",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 8327798459",
-    href: "tel:+918327798459",
+    value: "+84 912 547 386",
+    href: "tel:+84912547386",
     color: "from-green-500 to-emerald-500",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Ukraine (Remote)",
+    value: "Vietnam (Remote)",
     href: null,
     color: "from-orange-500 to-red-500",
   },
@@ -42,13 +42,13 @@ const socialLinks = [
   {
     icon: Github,
     label: "GitHub",
-    href: "https://github.com/tribusnojpavel-rgb",
+    href: "https://github.com/Benjamin-Tay83",
     color: "#ffffff",
   },
   {
     icon: Mail,
     label: "Email",
-    href: "mailto:tribusnojpavel@gmail.com",
+    href: "mailto:givemechance110@gmail.com",
     color: "#0ea5e9",
   },
 ];
@@ -345,8 +345,8 @@ export default function Contact() {
                         onBlur={() => setFocusedField(null)}
                         required
                         rows={5}
-                      className="w-full flex-1 min-h-[120px] px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none"
-                      placeholder="Tell me about your project..."
+                        className="w-full flex-1 min-h-[120px] px-4 py-3 bg-dark-200 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none"
+                        placeholder="Tell me about your project..."
                       />
                       <motion.div
                         className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-b-xl"

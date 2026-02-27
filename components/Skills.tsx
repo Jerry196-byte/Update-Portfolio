@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { 
-  Code2, 
-  Database, 
-  Cloud, 
-  Server, 
-  Shield, 
+import {
+  Code2,
+  Database,
+  Cloud,
+  Server,
+  Shield,
   Plug,
-  Sparkles 
+  Sparkles
 } from "lucide-react";
 
 const skillCategories = [
@@ -36,7 +36,7 @@ const skillCategories = [
       { name: "Express.js", level: 88 },
       { name: "Supabase", level: 85 },
       { name: "REST APIs", level: 92 },
-      { name: "GraphQL", level: 80 },
+      { name: "Django", level: 80 },
     ],
   },
   {

@@ -45,11 +45,10 @@ export default function Navbar() {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-dark-300/80 backdrop-blur-xl border-b border-white/5"
-          : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        ? "bg-dark-300/80 backdrop-blur-xl border-b border-white/5"
+        : "bg-transparent"
+        }`}
     >
       <div className="container-custom">
         <div className="flex items-center justify-between h-20">
@@ -60,7 +59,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <span className="gradient-text font-display">PT</span>
+            <span className="gradient-text font-display">BT</span>
             <motion.span
               className="text-primary-400"
               animate={{ opacity: [1, 0.5, 1] }}
@@ -82,11 +81,10 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`relative px-4 py-2 text-sm font-medium font-display transition-colors ${
-                  activeSection === link.href.substring(1)
-                    ? "text-white"
-                    : "text-gray-400 hover:text-white"
-                }`}
+                className={`relative px-4 py-2 text-sm font-medium font-display transition-colors ${activeSection === link.href.substring(1)
+                  ? "text-white"
+                  : "text-gray-400 hover:text-white"
+                  }`}
               >
                 {link.name}
                 {activeSection === link.href.substring(1) && (
@@ -103,7 +101,7 @@ export default function Navbar() {
           {/* Social Links & CTA */}
           <div className="hidden md:flex items-center gap-4">
             <motion.a
-              href="https://github.com/tribusnojpavel-rgb"
+              href="https://github.com/Benjamin-Tay83"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-gray-400 hover:text-primary-400 transition-colors"
@@ -114,7 +112,7 @@ export default function Navbar() {
               <Github size={20} />
             </motion.a>
             <motion.a
-              href="mailto:tribusnojpavel@gmail.com"
+              href="mailto:givemechance110@gmail.com"
               className="p-2 text-gray-400 hover:text-primary-400 transition-colors"
               whileHover={{ scale: 1.1, rotate: -5 }}
               whileTap={{ scale: 0.9 }}
@@ -195,11 +193,10 @@ export default function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ delay: index * 0.05 }}
-                    className={`px-4 py-3 rounded-lg font-display transition-colors ${
-                      activeSection === link.href.substring(1)
-                        ? "bg-primary-500/10 text-primary-400"
-                        : "text-gray-400 hover:text-white hover:bg-white/5"
-                    }`}
+                    className={`px-4 py-3 rounded-lg font-display transition-colors ${activeSection === link.href.substring(1)
+                      ? "bg-primary-500/10 text-primary-400"
+                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      }`}
                   >
                     {link.name}
                   </motion.a>
@@ -210,7 +207,7 @@ export default function Navbar() {
                   className="flex items-center gap-4 px-4 pt-4 mt-2 border-t border-white/10"
                 >
                   <a
-                    href="https://github.com/tribusnojpavel-rgb"
+                    href="https://github.com/Benjamin-Tay83"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2 text-gray-400 hover:text-primary-400 transition-colors"
@@ -218,7 +215,7 @@ export default function Navbar() {
                     <Github size={20} />
                   </a>
                   <a
-                    href="mailto:tribusnojpavel@gmail.com"
+                    href="mailto:givemechance110@gmail.com"
                     className="p-2 text-gray-400 hover:text-primary-400 transition-colors"
                   >
                     <Mail size={20} />

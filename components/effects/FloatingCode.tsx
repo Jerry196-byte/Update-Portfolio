@@ -15,7 +15,7 @@ const codeSnippets = [
   { code: "Supabase", color: "#22c55e" },
   { code: "Tailwind CSS", color: "#06b6d4" },
   { code: "REST API", color: "#f97316" },
-  { code: "GraphQL", color: "#e535ab" },
+  { code: "Django", color: "#e535ab" },
 ];
 
 interface SnippetPosition {
