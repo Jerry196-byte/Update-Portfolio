@@ -41,7 +41,7 @@ const achievements = [
 
 const codeLines = [
   { content: 'const developer = {', class: '' },
-  { content: '  name: "Angelo Santos",', class: '' },
+  { content: '  name: "Jeremy Reyes",', class: '' },
   { content: '  role: "Senior Full Stack Developer",', class: '' },
   { content: '  experience: "4+ years",', class: '' },
   { content: '  focus: ["Performance", "Clean Code", "Scalability"],', class: '' },
@@ -139,7 +139,7 @@ function CodeBlock() {
                   )}
                   {line.content.includes('name:') && (
                     <>
-                      {'  '}<span className="text-cyan-400">name</span>{': '}<span className="text-green-400">&quot;Angelo Santos&quot;</span>,
+                      {'  '}<span className="text-cyan-400">name</span>{': '}<span className="text-green-400">&quot;Jeremy Reyes&quot;</span>,
                     </>
                   )}
                   {line.content.includes('role:') && (
@@ -244,13 +244,13 @@ export default function About() {
             >
               <h3 className="text-xl font-semibold mb-4 text-white flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-primary-500" />
-                Who I Am
+                Read Me
               </h3>
               <div className="space-y-4 text-gray-300 leading-relaxed">
                 <p>
                   I&apos;m a Senior Full Stack Developer with nearly{" "}
                   <span className="text-white font-semibold">
-                    4+ years of professional experience
+                    8+ years of professional experience
                   </span>{" "}
                   building modern web applications. I specialize in creating{" "}
                   <span className="text-primary-300 font-medium">SaaS products</span> and{" "}

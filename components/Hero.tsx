@@ -9,7 +9,7 @@ import { AnimatedLetters } from "./effects/AnimatedText";
 
 const NeonText = dynamic(() => import("./effects/NeonText"), {
   ssr: false,
-  loading: () => <span className="gradient-text">Angelo Santos</span>,
+  loading: () => <span className="gradient-text">Jeremy Reyes</span>,
 });
 
 // Dynamically import TypeWriter to avoid hydration issues
@@ -20,10 +20,11 @@ const TypeWriter = dynamic(() => import("./effects/TypeWriter"), {
 
 
 const roles = [
-  "Full Stack Developer",
+  "Senior Full Stack Developer",
   "React Expert",
-  "Next.js Specialist",
+  "Senior Front-end Developer",
   "TypeScript Enthusiast",
+  "Senior Back-end Developer",
   "UI/UX Implementer",
 ];
 
@@ -162,9 +163,9 @@ export default function Hero() {
             className="text-5xl md:text-7xl lg:text-8xl font-extrabold mb-4"
           >
             {mounted ? (
-              <NeonText text="Angelo Santos" />
+              <NeonText text="Jeremy Reyes" />
             ) : (
-              <span className="gradient-text">Angelo Santos</span>
+              <span className="gradient-text">Jeremy Reyes</span>
             )}
           </motion.h1>
 
@@ -201,7 +202,7 @@ export default function Hero() {
             >
               <MapPin size={18} className="text-primary-400" />
             </motion.div>
-            <span className="font-display">Philippines • Open to Remote</span>
+            <span className="font-display">Santa Clara, California, United States • Open to Remote</span>
           </motion.div>
 
           {/* Description */}

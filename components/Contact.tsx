@@ -18,14 +18,14 @@ const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "galaxyguru629@gmail.com",
-    href: "mailto:galaxyguru629@gmail.com",
+    value: "reyesjerimy196@gmail.com",
+    href: "mailto:reyesjerimy196@gmail.com",
     color: "from-blue-500 to-cyan-500",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Philippines (Remote)",
+    value: "Santa Clara, California, United States (Remote)",
     href: null,
     color: "from-orange-500 to-red-500",
   },
@@ -35,13 +35,13 @@ const socialLinks = [
   {
     icon: Github,
     label: "GitHub",
-    href: "https://github.com/galaxyguru629",
+    href: "https://github.com/jerry196-byte",
     color: "#ffffff",
   },
   {
     icon: Mail,
     label: "Email",
-    href: "mailto:galaxyguru629@gmail.com",
+    href: "mailto:reyesjerimy196@gmail.com",
     color: "#0ea5e9",
   },
 ];
@@ -276,8 +276,8 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6 relative z-10 flex-1 flex flex-col">
                   {[
-                    { name: "name", label: "Your Name", type: "text", placeholder: "John Doe" },
-                    { name: "email", label: "Email Address", type: "email", placeholder: "john@example.com" },
+                    { name: "name", label: "Your Name", type: "text", placeholder: "Jeremy Reyes" },
+                    { name: "email", label: "Email Address", type: "email", placeholder: "contact@example.com" },
                   ].map((field, index) => (
                     <motion.div
                       key={field.name}
