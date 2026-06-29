@@ -268,7 +268,7 @@ export default function Experience() {
             <span className="gradient-text">Journey</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            4+ years of building production-grade applications for leading tech
+            8+ years of building production-grade applications for leading tech
             companies.
           </p>
         </motion.div>

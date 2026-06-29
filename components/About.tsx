@@ -43,7 +43,7 @@ const codeLines = [
   { content: 'const developer = {', class: '' },
   { content: '  name: "Jeremy Reyes",', class: '' },
   { content: '  role: "Senior Full Stack Developer",', class: '' },
-  { content: '  experience: "4+ years",', class: '' },
+  { content: '  experience: "8+ years",', class: '' },
   { content: '  focus: ["Performance", "Clean Code", "Scalability"],', class: '' },
   { content: '  passion: "Building exceptional digital experiences"', class: '' },
   { content: '};', class: '' },
@@ -149,7 +149,7 @@ function CodeBlock() {
                   )}
                   {line.content.includes('experience:') && (
                     <>
-                      {'  '}<span className="text-cyan-400">experience</span>{': '}<span className="text-green-400">&quot;4+ years&quot;</span>,
+                      {'  '}<span className="text-cyan-400">experience</span>{': '}<span className="text-green-400">&quot;8+ years&quot;</span>,
                     </>
                   )}
                   {line.content.includes('focus:') && (
@@ -224,7 +224,7 @@ export default function About() {
             <span className="gradient-text">Experiences</span>
           </h2>
           <p className="text-gray-300 max-w-2xl mx-auto">
-            4+ years of experience building modern web applications with a
+            8+ years of experience building modern web applications with a
             passion for clean code and scalable architecture.
           </p>
         </motion.div>
